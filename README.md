@@ -182,9 +182,11 @@ textbook-baton/
 │   ├── textbook/
 │   │   ├── list.html
 │   │   ├── detail.html
-│   │   └── create.html
+│   │   ├── create.html
+│   │   └── edit.html
 │   ├── application/
-│   │   └── list.html
+│   │   ├── list.html
+│   │   └── detail.html
 │   ├── request/
 │   │   ├── list.html
 │   │   ├── detail.html
@@ -194,9 +196,17 @@ textbook-baton/
 │
 ├── static/
 │   ├── css/
-│   │   └── style.css
+│   │   ├── style.css
+│   │   ├── auth.css
+│   │   ├── textbook.css
+│   │   ├── application.css
+│   │   └── request.css
 │   ├── js/
-│   │   └── main.js
+│   │   ├── main.js
+│   │   ├── auth.js
+│   │   ├── textbook.js
+│   │   ├── application.js
+│   │   └── request.js
 │   └── images/
 │
 ├── uploads/
@@ -216,7 +226,7 @@ textbook-baton/
 | `blueprints/` | URL・画面遷移・リクエスト受付の処理 |
 | `services/` | 検索・申請・ステータス更新などの業務処理 |
 | `templates/` | Jinja2を使用したHTML画面 |
-| `static/` | CSS・JavaScript・静的画像 |
+| `static/` | 共通・機能別CSS／JavaScript・静的画像 |
 | `uploads/` | ユーザーが登録した教科書画像 |
 | `instance/` | SQLiteデータベースなどの実行時データ |
 
@@ -324,10 +334,10 @@ textbook-baton/
 
 | 担当 | 主な担当ファイル・機能 |
 |---|---|
-| A | `blueprints/auth.py`、`blueprints/mypage.py`：ユーザー登録・ログイン・マイページ |
-| B | `blueprints/textbook.py`、`services/textbook_service.py`：教科書出品・編集・削除 |
-| C | `blueprints/application.py`、`services/application_service.py`：教科書検索・詳細・譲渡申請 |
-| D | `blueprints/request.py`、`services/request_service.py`：リクエスト掲示板・コメント |
+| A | `blueprints/auth.py`、`blueprints/mypage.py`、`static/css/auth.css`、`static/js/auth.js`：ユーザー登録・ログイン・マイページ |
+| B | `blueprints/textbook.py`、`services/textbook_service.py`、`static/css/textbook.css`、`static/js/textbook.js`：教科書出品・編集・削除 |
+| C | `blueprints/application.py`、`services/application_service.py`、`static/css/application.css`、`static/js/application.js`：教科書検索・詳細・譲渡申請 |
+| D | `blueprints/request.py`、`services/request_service.py`、`static/css/request.css`、`static/js/request.js`：リクエスト掲示板・コメント |
 
 `app.py`、`config.py`、`db.py`、`models.py`、`templates/base.html` は共通ファイルです。変更する場合は事前にメンバー間で共有してください。
 
