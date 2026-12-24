@@ -1,0 +1,138 @@
+
+/* ========================================
+   教科書バトン 認証画面CSS
+======================================== */
+
+/* ---------- 認証画面全体 ---------- */
+
+.auth-container {
+    width: 100%;
+    min-height: 70vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px 20px;
+}
+
+/* ---------- 認証カード ---------- */
+
+.auth-card {
+    width: 100%;
+    max-width: 480px;
+
+    padding: 35px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #DEE5E0;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- タイトル ---------- */
+
+.auth-title {
+    margin: 0 0 10px;
+
+    color: #247A59;
+    font-size: 26px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.auth-description {
+    margin-bottom: 30px;
+
+    color: #777777;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ---------- フォーム ---------- */
+
+.auth-card .form-group {
+    margin-bottom: 20px;
+}
+
+.auth-card .form-label {
+    color: #26352D;
+}
+
+.auth-card .form-control {
+    width: 100%;
+    padding: 12px 14px;
+
+    border: 1px solid #DEE5E0;
+    border-radius: 6px;
+
+    font-size: 14px;
+    background-color: #FFFFFF;
+}
+
+.auth-card .form-control:focus {
+    outline: none;
+    border-color: #247A59;
+
+    box-shadow: 0 0 0 3px rgba(36, 122, 89, 0.12);
+}
+
+/* ---------- 登録・ログインボタン ---------- */
+
+.auth-submit {
+    display: block;
+    width: 100%;
+
+    margin-top: 28px;
+    padding: 13px;
+
+    background-color: #247A59;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.auth-submit:hover {
+    background-color: #1C6046;
+}
+
+/* ---------- ログイン・新規登録リンク ---------- */
+
+.auth-link {
+    margin-top: 25px;
+
+    color: #777777;
+    font-size: 13px;
+    text-align: center;
+}
+
+.auth-link a {
+    color: #247A59;
+    font-weight: 600;
+}
+
+/* ---------- レスポンシブ対応 ---------- */
+
+@media screen and (max-width: 600px) {
+
+    .auth-container {
+        padding: 25px 15px;
+    }
+
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .auth-title {
+        font-size: 22px;
+    }
+
+}

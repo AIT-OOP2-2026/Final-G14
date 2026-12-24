@@ -1,0 +1,76 @@
+
+{% extends "base.html" %}
+
+{% block title %}ログイン | 教科書バトン{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <h1 class="auth-title">ログイン</h1>
+
+        <p class="auth-description">
+            教科書バトンにログインしてください。
+        </p>
+
+        <form method="POST"
+              action="{{ url_for('auth.login') }}">
+
+            <!-- メールアドレス -->
+            <div class="form-group">
+                <label class="form-label" for="email">
+                    メールアドレス
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="example@email.com"
+                    required
+                >
+            </div>
+
+            <!-- パスワード -->
+            <div class="form-group">
+                <label class="form-label" for="password">
+                    パスワード
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="パスワードを入力"
+                    required
+                >
+            </div>
+
+            <!-- ログインボタン -->
+            <button type="submit" class="auth-submit">
+                ログイン
+            </button>
+
+        </form>
+
+        <p class="auth-link">
+            アカウントをお持ちでない方は
+            <a href="{{ url_for('auth.register') }}">
+                新規登録
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}
