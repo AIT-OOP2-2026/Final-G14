@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}教科書バトン{% endblock %}</title>
+
+    <!-- 共通CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- 各ページ固有のCSS -->
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- ヘッダー -->
+    <header class="site-header">
+        <div class="header-inner">
+
+            <!-- ロゴ -->
+            <a href="{{ url_for('index') }}" class="site-logo">
+                教科書バトン
+            </a>
+
+            <!-- ナビゲーション -->
+            <nav class="main-nav">
+
+                <a href="{{ url_for('index') }}" class="nav-link">
+                    ホーム
+                </a>
+
+                <a href="{{ url_for('textbook.list_textbooks') }}"
+                   class="nav-link">
+                    教科書を探す
+                </a>
+
+                <a href="{{ url_for('request.list_requests') }}"
+                   class="nav-link">
+                    リクエスト掲示板
+                </a>
+
+                {% if current_user.is_authenticated %}
+
+                    <a href="{{ url_for('mypage.index') }}"
+                       class="nav-link">
+                        マイページ
+                    </a>
+
+                    <a href="{{ url_for('auth.logout') }}"
+                       class="nav-link">
+                        ログアウト
+                    </a>
+
+                {% else %}
+
+                    <a href="{{ url_for('auth.login') }}"
+                       class="nav-link">
+                        ログイン
+                    </a>
+
+                    <a href="{{ url_for('auth.register') }}"
+                       class="nav-button">
+                        新規登録
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- メインコンテンツ -->
+    <main class="main-content">
+
+        <!-- フラッシュメッセージ -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- 各ページの内容 -->
+        {% block content %}{% endblock %}
+
+    </main>
+
+
+    <!-- フッター -->
+    <footer class="site-footer">
+        <p>&copy; 2026 教科書バトン</p>
+        <p>使い終わった教科書を、次に必要とする学生へ。</p>
+    </footer>
+
+
+    <!-- 共通JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    <!-- 各ページ固有のJavaScript -->
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>
